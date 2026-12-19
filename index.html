@@ -46,7 +46,7 @@ form{margin:28px 0 0;display:grid;gap:10px;max-width:520px}
 label{font-size:13px;color:var(--mut);display:grid;gap:6px}
 input,select{font:inherit;font-size:16px;color:var(--tx);background:var(--g1);border:1px solid var(--line);border-radius:12px;padding:0 15px;height:52px;width:100%;appearance:none}
 select{background-image:linear-gradient(45deg,transparent 50%,#9a9da4 50%),linear-gradient(135deg,#9a9da4 50%,transparent 50%);background-position:calc(100% - 20px) 23px,calc(100% - 14px) 23px;background-size:6px 6px;background-repeat:no-repeat}
-html[dir=rtl] select{background-position:20px 23px,14px 23px}
+html[dir=rtl] select{background-position:14px 23px,20px 23px}
 input::placeholder{color:#6f737b}
 input[aria-invalid=true]{border-color:var(--red)}
 .btn{font:inherit;font-weight:600;font-size:17px;color:#fff;background:linear-gradient(180deg,#f0485a,var(--red2));border:0;border-radius:12px;height:54px;padding:0 24px;cursor:pointer;box-shadow:0 14px 40px -14px rgba(224,40,58,.9),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .15s,box-shadow .15s}
@@ -61,10 +61,6 @@ input[aria-invalid=true]{border-color:var(--red)}
 .done b{color:var(--ok);font-size:19px;display:block}
 .sent form{display:none}.sent .done{display:block}
 
-.phone{position:relative;justify-self:center;width:min(300px,74vw);aspect-ratio:9/15;border-radius:30px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 110px -30px rgba(224,40,58,.6),0 0 0 8px rgba(255,255,255,.03);transform:rotate(-3deg)}
-html[dir=rtl] .phone{transform:rotate(3deg)}
-.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
-
 section{padding:64px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(26px,4.6vw,38px);line-height:1.2;font-weight:700;text-wrap:balance}
 .sub{color:var(--mut);margin-top:10px;max-width:40em}
@@ -77,13 +73,6 @@ h2{font-size:clamp(26px,4.6vw,38px);line-height:1.2;font-weight:700;text-wrap:ba
 .steps span{color:var(--mut);font-size:15px}
 .steps .jas b::after{content:"JAS";font:600 11px "Inter",sans-serif;letter-spacing:.08em;color:#ff6b79;border:1px solid rgba(224,40,58,.5);border-radius:99px;padding:2px 8px;margin-inline-start:9px;vertical-align:middle}
 
-.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:34px}
-.shots figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--g1)}
-.shots img{width:100%;height:auto;aspect-ratio:9/12.5;object-fit:cover;object-position:top}
-.shots figcaption{padding:11px 14px;font-size:14px;color:#cfd2d9}
-.shots figure:last-child{grid-column:1/-1}
-.shots figure:last-child img{aspect-ratio:16/11}
-
 .honest{display:grid;gap:8px;border:1px solid rgba(232,176,75,.35);background:rgba(232,176,75,.06);border-radius:16px;padding:22px}
 .honest b{color:#e8b04b;font-size:13px;letter-spacing:.1em}
 .cta{text-align:center}
@@ -92,17 +81,14 @@ footer{padding:30px 0 44px;border-top:1px solid var(--line);display:flex;flex-wr
 footer a{color:var(--tx);text-decoration:none;border-bottom:1px solid var(--line)}
 
 @media (min-width:860px){
-  .hero{grid-template-columns:1.15fr .85fr;padding:56px 0 96px}
+  .hero{max-width:820px;margin-inline:auto;text-align:center;padding:72px 0 104px}
+  .hero .lead,.hero form,.hero .done{margin-inline:auto}
+  .hero label{text-align:start}
   .row{grid-template-columns:1.4fr 1fr}
-  .phone{width:330px}
   .steps{grid-template-columns:repeat(5,1fr);gap:22px}
   .steps li{padding:58px 0 0}
   .steps li::after{inset-inline-start:46px;top:20px;bottom:auto;width:auto;inset-inline-end:-18px;height:1px;background:linear-gradient(90deg,var(--red),transparent)}
   html[dir=rtl] .steps li::after{background:linear-gradient(270deg,var(--red),transparent)}
-  .shots{grid-template-columns:repeat(4,1fr)}
-  .shots figure:last-child{grid-column:auto}
-  .shots figure:last-child img{aspect-ratio:9/12.5}
-  .shots figure:nth-child(even){transform:translateY(26px)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -133,7 +119,6 @@ footer a{color:var(--tx);text-decoration:none;border-bottom:1px solid var(--line
         </form>
         <div class="done" role="status"><b data-t="doneT"></b><span data-t="doneP"></span></div>
       </div>
-      <div class="phone"><img src="media/design.jpg" alt="" width="720" height="1280"></div>
     </div>
 
     <section>
@@ -147,17 +132,6 @@ footer a{color:var(--tx);text-decoration:none;border-bottom:1px solid var(--line
           <li class="jas"><b data-t="s4"></b><span data-t="s4p"></span></li>
           <li><b data-t="s5"></b><span data-t="s5p"></span></li>
         </ol>
-      </div>
-    </section>
-
-    <section>
-      <h2 data-t="h2b"></h2>
-      <p class="sub" data-t="subB"></p>
-      <div class="shots">
-        <figure><img src="media/decide.jpg" alt="" loading="lazy" width="720" height="1280"><figcaption data-t="c1"></figcaption></figure>
-        <figure><img src="media/pipes.jpg" alt="" loading="lazy" width="720" height="1280"><figcaption data-t="c2"></figcaption></figure>
-        <figure><img src="media/drawings.jpg" alt="" loading="lazy" width="720" height="1280"><figcaption data-t="c3"></figcaption></figure>
-        <figure><img src="media/report.jpg" alt="" loading="lazy" width="720" height="1280"><figcaption data-t="c4"></figcaption></figure>
       </div>
     </section>
 
@@ -196,9 +170,6 @@ footer a{color:var(--tx);text-decoration:none;border-bottom:1px solid var(--line
     s3: ["يوزّع ويمدّد", "It lays out and routes"], s3p: ["الرشاشات والمواسير وأقطارها.", "Sprinklers, pipes and their sizes."],
     s4: ["يحسب", "It calculates"], s4p: ["الضغط والتدفق، والمضخة والخزان.", "Pressure and flow, pump and tank."],
     s5: ["تستلم النتيجة", "You get the result"], s5p: ["الكميات والمخططات وتقرير PDF.", "Quantities, drawings and a PDF report."],
-    h2b: ["من داخل المحرك", "Inside the engine"], subB: ["لقطات من مشروع مثال.", "Screens from an example project."],
-    c1: ["يقرر ما يلزم المبنى ويكتب السبب", "Decides what the building needs, and why"], c2: ["يمدّد المواسير ويحدد أقطارها", "Routes the pipes and sizes them"],
-    c3: ["مخططات جاهزة للطباعة", "Drawings ready to print"], c4: ["تقرير تصميم كامل", "A full design report"],
     hT: ["بكل وضوح", "TO BE CLEAR"], hP: ["JAS يعطيك تصميماً أولياً يوفّر وقتك. المهندس المسؤول يراجعه ويعتمده، وليس بديلاً عن اعتماد الجهة المختصة.", "JAS gives you a preliminary design that saves your time. The engineer of record reviews and approves it; it does not replace the authority's approval."],
     h2c: ["كن من أول من يجرّب JAS", "Be among the first to try JAS"], btn2: ["سجّلني في القائمة", "Join the waitlist"],
     title: ["JAS · قائمة الانتظار", "JAS · Waitlist"]
