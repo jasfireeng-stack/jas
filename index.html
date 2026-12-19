@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JAS · قائمة الانتظار</title>
+<meta name="description" content="JAS: محرك تصميم أنظمة إطفاء الحريق. سجّل في قائمة الانتظار.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JAS · Fire protection design engine">
+<meta property="og:description" content="Enter the building. JAS designs the fire protection. Join the waitlist.">
+<meta property="og:image" content="https://jasfireeng-stack.github.io/jas/media/design.jpg">
+<link rel="icon" href="media/jas-logo-alpha.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap">
+<style>
+/* Self-contained waitlist page: it links to nothing in the platform, so it can be hosted on its own.
+   Colours are the JAS ones (black, graphite, silver text, fire red). */
+:root{--bg:#0a0a0b;--g1:#121315;--g2:#191a1d;--line:rgba(255,255,255,.1);--tx:#eceded;--mut:#a3a6ad;--red:#E0283A;--red2:#C8102E;--ok:#3ddc97}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html[lang=en] body{font-family:"Inter","Segoe UI",sans-serif}
+html[lang=en] h1,html[lang=en] h2{font-family:"Sora","Inter",sans-serif;letter-spacing:-.03em}
+img{display:block;max-width:100%}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.amb{position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(36% 30% at 82% 12%,rgba(200,16,46,.34),transparent 70%),radial-gradient(40% 30% at 8% 40%,rgba(38,104,140,.22),transparent 70%),radial-gradient(50% 30% at 60% 100%,rgba(200,16,46,.16),transparent 70%)}
+
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+header img{height:34px}
+.lang{display:flex;gap:4px;direction:ltr;border:1px solid var(--line);border-radius:99px;padding:3px;background:rgba(255,255,255,.03)}
+.lang button{font:600 13px "Inter",sans-serif;color:var(--mut);background:none;border:0;border-radius:99px;padding:6px 13px;cursor:pointer;min-height:32px}
+.lang button[aria-pressed=true]{background:var(--tx);color:#0a0a0b}
+.lang button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+.hero{display:grid;gap:44px;align-items:center;padding:34px 0 72px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#ff6b79;text-transform:uppercase}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(224,40,58,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(224,40,58,0)}100%{box-shadow:0 0 0 0 rgba(224,40,58,0)}}
+h1{font-size:clamp(34px,7.2vw,62px);line-height:1.12;font-weight:700;margin:16px 0 0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--red)}
+.lead{font-size:clamp(16px,2.2vw,19px);color:#cfd2d9;margin:18px 0 0;max-width:34em}
+
+form{margin:28px 0 0;display:grid;gap:10px;max-width:520px}
+.row{display:grid;gap:10px}
+label{font-size:13px;color:var(--mut);display:grid;gap:6px}
+input,select{font:inherit;font-size:16px;color:var(--tx);background:var(--g1);border:1px solid var(--line);border-radius:12px;padding:0 15px;height:52px;width:100%;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,#9a9da4 50%),linear-gradient(135deg,#9a9da4 50%,transparent 50%);background-position:calc(100% - 20px) 23px,calc(100% - 14px) 23px;background-size:6px 6px;background-repeat:no-repeat}
+html[dir=rtl] select{background-position:20px 23px,14px 23px}
+input::placeholder{color:#6f737b}
+input[aria-invalid=true]{border-color:var(--red)}
+.btn{font:inherit;font-weight:600;font-size:17px;color:#fff;background:linear-gradient(180deg,#f0485a,var(--red2));border:0;border-radius:12px;height:54px;padding:0 24px;cursor:pointer;box-shadow:0 14px 40px -14px rgba(224,40,58,.9),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 18px 46px -14px rgba(224,40,58,1),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.6;cursor:default;transform:none}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.note{font-size:13px;color:var(--mut)}
+.msg{font-size:15px;min-height:24px}
+.msg.err{color:#ff8894}
+.done{display:none;border:1px solid rgba(61,220,151,.4);background:rgba(61,220,151,.07);border-radius:14px;padding:20px;max-width:520px;margin-top:28px}
+.done b{color:var(--ok);font-size:19px;display:block}
+.sent form{display:none}.sent .done{display:block}
+
+.phone{position:relative;justify-self:center;width:min(300px,74vw);aspect-ratio:9/15;border-radius:30px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 110px -30px rgba(224,40,58,.6),0 0 0 8px rgba(255,255,255,.03);transform:rotate(-3deg)}
+html[dir=rtl] .phone{transform:rotate(3deg)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,4.6vw,38px);line-height:1.2;font-weight:700;text-wrap:balance}
+.sub{color:var(--mut);margin-top:10px;max-width:40em}
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 26px;padding-inline-start:58px}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;inset-inline-start:0;top:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 14px "Inter",sans-serif;color:#fff;background:var(--g2);border:1px solid rgba(224,40,58,.6)}
+.steps li::after{content:"";position:absolute;inset-inline-start:20px;top:42px;bottom:2px;width:1px;background:linear-gradient(var(--red),transparent)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font-size:18px}
+.steps span{color:var(--mut);font-size:15px}
+.steps .jas b::after{content:"JAS";font:600 11px "Inter",sans-serif;letter-spacing:.08em;color:#ff6b79;border:1px solid rgba(224,40,58,.5);border-radius:99px;padding:2px 8px;margin-inline-start:9px;vertical-align:middle}
+
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:34px}
+.shots figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--g1)}
+.shots img{width:100%;height:auto;aspect-ratio:9/12.5;object-fit:cover;object-position:top}
+.shots figcaption{padding:11px 14px;font-size:14px;color:#cfd2d9}
+.shots figure:last-child{grid-column:1/-1}
+.shots figure:last-child img{aspect-ratio:16/11}
+
+.honest{display:grid;gap:8px;border:1px solid rgba(232,176,75,.35);background:rgba(232,176,75,.06);border-radius:16px;padding:22px}
+.honest b{color:#e8b04b;font-size:13px;letter-spacing:.1em}
+.cta{text-align:center}
+.cta .btn{display:inline-grid;place-items:center;text-decoration:none;margin-top:24px}
+footer{padding:30px 0 44px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--mut);font-size:14px}
+footer a{color:var(--tx);text-decoration:none;border-bottom:1px solid var(--line)}
+
+@media (min-width:860px){
+  .hero{grid-template-columns:1.15fr .85fr;padding:56px 0 96px}
+  .row{grid-template-columns:1.4fr 1fr}
+  .phone{width:330px}
+  .steps{grid-template-columns:repeat(5,1fr);gap:22px}
+  .steps li{padding:58px 0 0}
+  .steps li::after{inset-inline-start:46px;top:20px;bottom:auto;width:auto;inset-inline-end:-18px;height:1px;background:linear-gradient(90deg,var(--red),transparent)}
+  html[dir=rtl] .steps li::after{background:linear-gradient(270deg,var(--red),transparent)}
+  .shots{grid-template-columns:repeat(4,1fr)}
+  .shots figure:last-child{grid-column:auto}
+  .shots figure:last-child img{aspect-ratio:9/12.5}
+  .shots figure:nth-child(even){transform:translateY(26px)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="amb"></div>
+<div class="wrap">
+  <header>
+    <img src="media/jas-logo-alpha.webp" alt="JAS" width="120" height="34">
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-l="ar">عربي</button><button type="button" data-l="en">EN</button></div>
+  </header>
+
+  <main>
+    <div class="hero" id="join">
+      <div>
+        <span class="eyebrow"><i></i><span data-t="soon"></span></span>
+        <h1 data-t="h1"></h1>
+        <p class="lead" data-t="lead"></p>
+        <form novalidate>
+          <div class="row">
+            <label><span data-t="lEmail"></span><input type="email" name="email" autocomplete="email" inputmode="email" required dir="ltr" placeholder="name@company.com"></label>
+            <label><span data-t="lRole"></span><select name="role" required><option value="" data-t="rPick"></option><option value="consultant" data-t="r1"></option><option value="contractor" data-t="r2"></option><option value="owner" data-t="r3"></option><option value="student" data-t="r4"></option><option value="other" data-t="r5"></option></select></label>
+          </div>
+          <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          <button class="btn" type="submit" data-t="btn"></button>
+          <p class="msg" role="status" aria-live="polite"></p>
+          <p class="note" data-t="note"></p>
+        </form>
+        <div class="done" role="status"><b data-t="doneT"></b><span data-t="doneP"></span></div>
+      </div>
+      <div class="phone"><img src="media/design.jpg" alt="" width="720" height="1280"></div>
+    </div>
+
+    <section>
+      <div class="wrap0">
+        <h2 data-t="h2a"></h2>
+        <p class="sub" data-t="subA"></p>
+        <ol class="steps">
+          <li><b data-t="s1"></b><span data-t="s1p"></span></li>
+          <li class="jas"><b data-t="s2"></b><span data-t="s2p"></span></li>
+          <li class="jas"><b data-t="s3"></b><span data-t="s3p"></span></li>
+          <li class="jas"><b data-t="s4"></b><span data-t="s4p"></span></li>
+          <li><b data-t="s5"></b><span data-t="s5p"></span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-t="h2b"></h2>
+      <p class="sub" data-t="subB"></p>
+      <div class="shots">
+        <figure><img src="media/decide.jpg" alt="" loading="lazy" width="720" height="1280"><figcaption data-t="c1"></figcaption></figure>
+        <figure><img src="media/pipes.jpg" alt="" loading="lazy" width="720" height="1280"><figcaption data-t="c2"></figcaption></figure>
+        <figure><img src="media/drawings.jpg" alt="" loading="lazy" width="720" height="1280"><figcaption data-t="c3"></figcaption></figure>
+        <figure><img src="media/report.jpg" alt="" loading="lazy" width="720" height="1280"><figcaption data-t="c4"></figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="honest"><b data-t="hT"></b><span data-t="hP"></span></div>
+    </section>
+
+    <section class="cta">
+      <h2 data-t="h2c"></h2>
+      <a class="btn" href="#join" data-t="btn2"></a>
+    </section>
+  </main>
+
+  <footer><span>© 2026 JAS</span><a href="https://www.instagram.com/jas.fireeng/" rel="noopener">Instagram · @jas.fireeng</a></footer>
+</div>
+
+<script>
+(function () {
+  /* Sign-ups go to the JAS Supabase table (supabase/waitlist.sql). KEY is the public key: it can only add a row, never read the list. */
+  var ENDPOINT = "https://ffgtneezclnqstskkwmf.supabase.co/rest/v1/waitlist", KEY = "sb_publishable_Vk8R1Fie-QaIZf5zNR_NVQ_yuDt8c-p";
+  var T = {
+    soon: ["قريباً · قائمة الانتظار", "Coming soon · Waitlist"],
+    h1: ["تدخّل المبنى.<br><em>JAS</em> يصمم نظام الإطفاء.", "Enter the building.<br><em>JAS</em> designs the fire protection."],
+    lead: ["محرك تصميم يأخذك من بيانات المبنى إلى الكميات والمخططات والتقرير. سجّل الآن وكن من أول من يجرّبه.", "A design engine that takes you from building data to quantities, drawings and a report. Join now and be among the first to try it."],
+    lEmail: ["البريد الإلكتروني", "Email"], lRole: ["عملك", "Your role"], rPick: ["اختر", "Choose"],
+    r1: ["مهندس / استشاري", "Engineer / consultant"], r2: ["مقاول", "Contractor"], r3: ["مالك منشأة", "Facility owner"], r4: ["طالب", "Student"], r5: ["غير ذلك", "Other"],
+    btn: ["سجّلني في القائمة", "Join the waitlist"],
+    note: ["نرسل لك دعوة التجربة فقط، ولا نشارك بريدك مع أحد.", "We only send your invitation to try it, and never share your email."],
+    doneT: ["تم تسجيلك", "You are on the list"], doneP: ["سنرسل لك دعوة التجربة على بريدك عند الإطلاق.", "We will email your invitation when JAS opens."],
+    eEmail: ["اكتب بريداً صحيحاً، مثل name@company.com", "Enter a valid email, like name@company.com"], eRole: ["اختر عملك", "Choose your role"],
+    eSend: ["تعذر التسجيل. تحقق من الاتصال وحاول مرة أخرى.", "Could not sign you up. Check your connection and try again."],
+    sending: ["جارٍ التسجيل…", "Signing you up…"],
+    h2a: ["ماذا يفعل JAS؟", "What does JAS do?"], subA: ["خمس خطوات من مبنى فارغ إلى تصميم كامل.", "Five steps from an empty building to a full design."],
+    s1: ["تدخّل المبنى", "You enter the building"], s1p: ["الطوابق والغرف والمقاسات.", "Floors, rooms and sizes."],
+    s2: ["يحدد ما يلزم", "It checks what is needed"], s2p: ["أي الأنظمة يحتاجها المبنى، مع السبب.", "Which systems the building needs, with the reason."],
+    s3: ["يوزّع ويمدّد", "It lays out and routes"], s3p: ["الرشاشات والمواسير وأقطارها.", "Sprinklers, pipes and their sizes."],
+    s4: ["يحسب", "It calculates"], s4p: ["الضغط والتدفق، والمضخة والخزان.", "Pressure and flow, pump and tank."],
+    s5: ["تستلم النتيجة", "You get the result"], s5p: ["الكميات والمخططات وتقرير PDF.", "Quantities, drawings and a PDF report."],
+    h2b: ["من داخل المحرك", "Inside the engine"], subB: ["لقطات من مشروع مثال.", "Screens from an example project."],
+    c1: ["يقرر ما يلزم المبنى ويكتب السبب", "Decides what the building needs, and why"], c2: ["يمدّد المواسير ويحدد أقطارها", "Routes the pipes and sizes them"],
+    c3: ["مخططات جاهزة للطباعة", "Drawings ready to print"], c4: ["تقرير تصميم كامل", "A full design report"],
+    hT: ["بكل وضوح", "TO BE CLEAR"], hP: ["JAS يعطيك تصميماً أولياً يوفّر وقتك. المهندس المسؤول يراجعه ويعتمده، وليس بديلاً عن اعتماد الجهة المختصة.", "JAS gives you a preliminary design that saves your time. The engineer of record reviews and approves it; it does not replace the authority's approval."],
+    h2c: ["كن من أول من يجرّب JAS", "Be among the first to try JAS"], btn2: ["سجّلني في القائمة", "Join the waitlist"],
+    title: ["JAS · قائمة الانتظار", "JAS · Waitlist"]
+  };
+  var L = /^ar/i.test(navigator.language || "") ? 0 : 1, saved = null;
+  try { saved = localStorage.getItem("jas.waitlist.lang"); } catch (e) {}
+  if (saved === "ar" || saved === "en") L = saved === "ar" ? 0 : 1;
+  var form = document.querySelector("form"), msg = form.querySelector(".msg"), btn = form.querySelector("button"), last = null;
+  function tr(k) { return T[k][L]; }
+  function say(k, err) { last = k; msg.textContent = k ? tr(k) : ""; msg.className = "msg" + (err ? " err" : ""); }
+  function paint() {
+    document.documentElement.lang = L ? "en" : "ar"; document.documentElement.dir = L ? "ltr" : "rtl"; document.title = tr("title");
+    document.querySelectorAll("[data-t]").forEach(function (e) { e.innerHTML = tr(e.dataset.t); });
+    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.l === "en") === !!L)); });
+    if (last) msg.textContent = tr(last);
+  }
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { L = b.dataset.l === "en" ? 1 : 0; try { localStorage.setItem("jas.waitlist.lang", b.dataset.l); } catch (e) {} paint(); }); });
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var email = form.email, role = form.role, ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim());
+    email.setAttribute("aria-invalid", String(!ok));
+    if (!ok) { say("eEmail", true); email.focus(); return; }
+    if (!role.value) { say("eRole", true); role.focus(); return; }
+    if (form.website.value) return;
+    btn.disabled = true; say("sending");
+    fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", apikey: KEY, Prefer: "return=minimal" }, body: JSON.stringify({ email: email.value.trim(), role: role.value, lang: L ? "en" : "ar" }) })
+      .then(function (r) { if (!r.ok && r.status !== 409) throw new Error(r.status); form.parentElement.classList.add("sent"); })
+      .catch(function () { btn.disabled = false; say("eSend", true); });
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
